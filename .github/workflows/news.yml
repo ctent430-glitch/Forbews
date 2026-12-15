@@ -1,0 +1,42 @@
+name: HeartNews Video Renderer
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
+
+jobs:
+  render-video:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg and Edge TTS
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg
+          pip install --upgrade pip
+          pip install edge-tts requests
+
+      - name: Build News Video
+        env:
+          WORKER_JOB_URL: "https://roxy.ctent430.workers.dev/news-job"
+          EDGE_TTS_VOICE: "my-MM-NilarNeural"
+        run: python build_video.py
+
+      - name: Upload Video Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: heartnews-video
+          path: output/heartnews_episode.mp4
+          retention-days: 7
