@@ -6,7 +6,7 @@ from pathlib import Path
 import requests
 
 WORKER_JOB_URL = os.environ.get(
-    "WORKER_JOB_URL", "https://roxy.ctent430.workers.dev/news-job"
+    "WORKER_JOB_URL", "https://tutaw-proxy.ctent430.workers.dev/news-job"
 )
 OUT_DIR = Path("output")
 OUT_DIR.mkdir(exist_ok=True)
