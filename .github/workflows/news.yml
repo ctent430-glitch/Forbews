@@ -30,7 +30,9 @@ jobs:
 
       - name: Build News Video
         env:
+          WORKER_URL: "https://tutaw-proxy.ctent430.workers.dev/news-job"
           WORKER_JOB_URL: "https://tutaw-proxy.ctent430.workers.dev/news-job"
+          TTS_VOICE: "my-MM-NilarNeural"
           EDGE_TTS_VOICE: "my-MM-NilarNeural"
           TARGET_DURATION: "60.0"
         run: python build_video.py
@@ -39,5 +41,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: heartnews-video
-          path: output/heartnews_episode.mp4
+          path: heartnews_episode.mp4
           retention-days: 7
