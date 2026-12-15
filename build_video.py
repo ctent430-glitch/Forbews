@@ -97,7 +97,6 @@ def normalize_subtitle_lines(subtitles: list[str], voice_script: str) -> list[st
             if buf:
                 lines.append(" ".join(buf).strip())
 
-    # If still very few lines (e.g. < 8), split long lines further by spaces
     while len(lines) < 8:
         longest_idx = max(range(len(lines)), key=lambda i: len(lines[i]))
         target = lines[longest_idx]
@@ -223,10 +222,6 @@ def build_per_line_audio_and_ass(
             merged_audio_path,
         ])
 
-    # ASS Header with styles for:
-    # 1) Default: Bottom animated Burmese subtitles
-    # 2) Badge: Top-left red/crimson HeartNews badge
-    # 3) Headline: Top-left/next-to-badge dark glass headline banner
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1280
@@ -398,8 +393,9 @@ def main() -> None:
     work_dir.mkdir(parents=True, exist_ok=True)
 
     print(f"Fetching news job from: {WORKER_URL}")
-    resp = requests.get(WORKER_URL, timeout=120)
-    resp.raise_for_status()
+    resp = requests.get(WORKER_URL, timeout=180)
+    if resp.status_code != 200:
+        raise RuntimeError(f"Worker HTTP {resp.status_code}: {resp.text[:1500]}")
     payload = resp.json()
 
     if not payload.get("ok"):
